@@ -5109,7 +5109,7 @@ bool checkBAM(File in, bool gz) {
     return false;
   char magic[5] = "BAM\1";  // BAM magic string
   for (int i = 0; i < 4; i++) {
-    char m = gzgetc(in.gzf);
+    int m = gzgetc(in.gzf);
     if (m == -1)
       exit(error("", ERROPEN));
     if (m != magic[i]) {
